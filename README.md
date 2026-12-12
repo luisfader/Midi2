@@ -22,10 +22,14 @@ en un repositorio de GitHub.
 
 ## Uso en línea (GitHub Pages)
 
-1. En este repositorio: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-   El workflow incluido (`.github/workflows/deploy.yml`) publica la web automáticamente en cada push.
-2. Entra en `https://luisfader.github.io/midi2/` y listo.
+1. En este repositorio: **Settings → Pages → Build and deployment → Source: «Deploy from a branch»**.
+2. Branch: **main**, carpeta: **/ (root)** → **Save**.
+3. En un minuto la web estará en `https://luisfader.github.io/midi2/`.
    (Si el repositorio es privado, GitHub Pages requiere plan de pago; también puedes usarlo en local.)
+
+Alternativa con despliegue automático: crea el archivo `.github/workflows/deploy.yml` con un
+workflow de Pages estático (`actions/configure-pages` + `upload-pages-artifact` + `deploy-pages`)
+y elige **Source: GitHub Actions** en Pages; la web se republicará en cada push a `main`.
 
 ## Abrir y guardar archivos de GitHub
 
