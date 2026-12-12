@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MIDI Studio · midi2</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%237c5cff'/%3E%3Cpath d='M9 17V7l8-1.6V15' stroke='white' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='7' cy='17' r='2.2' fill='white'/%3E%3Ccircle cx='15' cy='15' r='2.2' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ===== Barra superior: archivo ===== -->
+  <header class="topbar">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 24 24" width="22" height="22"><rect width="24" height="24" rx="6" fill="url(#lg)"/><defs><linearGradient id="lg" x1="0" y1="0" x2="24" y2="24"><stop stop-color="#7c5cff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><path d="M9 17V7l8-1.6V15" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="17" r="2.2" fill="#fff"/><circle cx="15" cy="15" r="2.2" fill="#fff"/></svg>
+      <span class="bname">MIDI Studio</span>
+      <span class="btag">midi2</span>
+    </div>
+    <div class="vdiv"></div>
+    <button id="btnNew" class="tb" title="Nueva canción">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9.5 14h5M12 11.5v5"/></svg>
+      Nuevo
+    </button>
+    <button id="btnOpen" class="tb" title="Abrir archivo .mid del disco (Ctrl+S sobrescribirá el mismo archivo)">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>
+      Abrir
+    </button>
+    <button id="btnOpenGh" class="tb" title="Abrir un .mid directamente desde un repositorio de GitHub">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .3.21.66.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+      GitHub
+    </button>
+    <div class="vdiv"></div>
+    <button id="btnSave" class="tb primary" title="Guardar (Ctrl+S): sobrescribe el mismo archivo local o hace commit en GitHub">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg>
+      Guardar
+    </button>
+    <button id="btnSaveGh" class="tb" title="Guardar en el repositorio de GitHub (crea un commit)">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.9A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 2.4 8.3"/><path d="M12 12v9"/><path d="M8 16l4-4 4 4"/></svg>
+      Guardar en GitHub
+    </button>
+    <button id="btnDl" class="tb icon" title="Descargar una copia .mid">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg>
+    </button>
+    <div class="spacer"></div>
+    <div id="fileInfo" class="fileinfo"></div>
+  </header>
+
+  <!-- ===== Barra de herramientas ===== -->
+  <div class="toolbar">
+    <div class="seg">
+      <button id="toolDraw" class="tb icon seg-b" title="Lápiz: dibujar, mover y estirar notas (1)">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4L8 20l-5 1 1-5L17 3z"/></svg>
+      </button>
+      <button id="toolSelect" class="tb icon seg-b" title="Selección: marquee y mover varias notas (2)">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="2" stroke-dasharray="4 3"/><path d="M10 10l6 2.4-2.5 1.1-1.1 2.5z" fill="currentColor" stroke="none"/></svg>
+      </button>
+      <button id="toolErase" class="tb icon seg-b" title="Borrador: eliminar notas al arrastrar (3)">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20H8.5L4 15.5a2 2 0 0 1 0-2.8L12.7 4a2 2 0 0 1 2.8 0l4.5 4.5a2 2 0 0 1 0 2.8L13.5 18"/><path d="M6 11l7 7"/></svg>
+      </button>
+    </div>
+    <select id="snapSel" class="sel" title="Rejilla de imán"></select>
+    <div class="vdiv"></div>
+    <button id="zoomOut" class="tb icon" title="Alejar">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8 11h6"/></svg>
+    </button>
+    <button id="zoomFit" class="tb" title="Ajustar toda la canción a la ventana">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V6a2 2 0 0 1 2-2h3M15 4h3a2 2 0 0 1 2 2v3M20 15v3a2 2 0 0 1-2 2h-3M9 20H6a2 2 0 0 1-2-2v-3"/></svg>
+      Ajustar
+    </button>
+    <button id="zoomIn" class="tb icon" title="Acercar">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8 11h6M11 8v6"/></svg>
+    </button>
+    <div class="vdiv"></div>
+    <button id="btnUndo" class="tb icon" title="Deshacer (Ctrl+Z)">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>
+    </button>
+    <button id="btnRedo" class="tb icon" title="Rehacer (Ctrl+Y)">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg>
+    </button>
+    <div class="spacer"></div>
+    <button id="btnHelp" class="tb icon" title="Ayuda y atajos">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.2 9a2.9 2.9 0 0 1 5.6 1c0 2-3 2.2-3 4"/><path d="M12 17.5h.01"/></svg>
+    </button>
+  </div>
+
+  <!-- ===== Área central ===== -->
+  <main class="workspace">
+    <aside class="tracks">
+      <div class="tracks-head">
+        <span>Pistas</span>
+        <button id="btnAddTrack" class="tb icon mini" title="Añadir pista">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      </div>
+      <div id="trackList" class="track-list"></div>
+      <div class="tracks-foot">Clic en una pista para editarla</div>
+    </aside>
+    <section class="rollwrap">
+      <canvas id="roll"></canvas>
+      <div id="emptyState" class="empty">
+        <div class="empty-card">
+          <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="url(#lg2)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="lg2" x1="0" y1="0" x2="24" y2="24"><stop stop-color="#7c5cff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          <h1>Editor de MIDI</h1>
+          <p>Piano roll fácil y rápido, con reproducción incluida.<br>Guarda sobre el mismo archivo: en tu disco o en este repositorio de GitHub, sin descargar nada.</p>
+          <div class="empty-actions">
+            <button id="emptyOpen" class="big">Abrir archivo .mid</button>
+            <button id="emptyGh" class="big ghost">Abrir desde GitHub</button>
+            <button id="emptyDemo" class="big ghost">Probar canción de ejemplo</button>
+            <button id="emptyNew" class="big ghost">Canción nueva</button>
+          </div>
+          <span class="empty-hint">…o simplemente arrastra un archivo .mid a esta ventana</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Transporte ===== -->
+  <footer class="transport">
+    <button id="btnPlay" class="tp play" title="Reproducir / Pausa (Espacio)">
+      <svg id="iconPlay" viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+      <svg id="iconPause" viewBox="0 0 24 24" width="17" height="17" fill="currentColor" style="display:none"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+    </button>
+    <button id="btnStop" class="tp" title="Detener y volver al inicio">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+    </button>
+    <button id="btnLoop" class="tp toggle" title="Repetir toda la canción">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+    </button>
+    <div class="pos" id="posDisplay">1.1</div>
+    <div class="field">
+      <input id="bpmInput" type="number" min="20" max="300" step="1" value="120">
+      <span>BPM</span>
+    </div>
+    <div class="field">
+      <select id="speedSel" class="sel" title="Velocidad de reproducción (no cambia el archivo)">
+        <option value="0.5">x0.5</option>
+        <option value="0.75">x0.75</option>
+        <option value="1" selected>x1</option>
+        <option value="1.25">x1.25</option>
+        <option value="1.5">x1.5</option>
+      </select>
+    </div>
+    <div class="spacer"></div>
+    <div class="vol">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
+      <input id="volSlider" type="range" min="0" max="100" value="80">
+    </div>
+  </footer>
+
+  <!-- ===== Modal: abrir desde GitHub ===== -->
+  <div class="modal" id="modalGh">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>Abrir desde GitHub</h2>
+        <button class="tb icon" data-close><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <p class="modal-sub">Los archivos se leen y se guardan directamente sobre el repositorio: nunca tienes que descargarlos.</p>
+      <div class="grid2">
+        <label>Owner<input id="ghOwner" placeholder="luisfader"></label>
+        <label>Repositorio<input id="ghRepo" placeholder="midi2"></label>
+        <label>Rama<input id="ghBranch" placeholder="main"></label>
+        <label>Token (permiso repo)<input id="ghToken" type="password" placeholder="ghp_…"></label>
+      </div>
+      <p class="hint">Crea un token en github.com/settings/tokens con permiso de <b>Contents: Read and write</b>. Se guarda solo en este navegador (localStorage).</p>
+      <div id="ghList" class="gh-list"><div class="gh-hint">Introduce tus datos y pulsa «Conectar».</div></div>
+      <div class="modal-actions">
+        <button id="ghConnect" class="big ghost">Conectar</button>
+        <button id="ghOpenFile" class="big">Abrir</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Modal: guardar en GitHub ===== -->
+  <div class="modal" id="modalGhSave">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>Guardar en GitHub</h2>
+        <button class="tb icon" data-close><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <p class="modal-sub">Se crea un commit con el archivo actualizado sobre la misma ruta.</p>
+      <div class="grid2">
+        <label>Owner<input id="gsOwner"></label>
+        <label>Repositorio<input id="gsRepo"></label>
+        <label>Rama<input id="gsBranch"></label>
+        <label>Ruta del archivo<input id="gsPath" placeholder="canciones/mi-tema.mid"></label>
+      </div>
+      <label class="full">Mensaje del commit<input id="gsMsg"></label>
+      <div class="modal-actions">
+        <button id="gsSave" class="big">Guardar en GitHub</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Modal: ayuda ===== -->
+  <div class="modal" id="modalHelp">
+    <div class="modal-card wide">
+      <div class="modal-head">
+        <h2>Cómo se usa</h2>
+        <button class="tb icon" data-close><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <div class="help-cols">
+        <div>
+          <h3>Guardar sin descargar</h3>
+          <ul>
+            <li><b>Archivo local</b>: con Chrome, Edge u Opera, «Abrir» usa la File System Access API y <b>Ctrl+S sobrescribe el mismo archivo</b> del disco, sin diálogos ni descargas.</li>
+            <li><b>GitHub</b>: abre el .mid desde tu repositorio con un token y «Guardar en GitHub» crea un commit sobre el mismo archivo. Ideal para el repo midi2.</li>
+            <li>En otros navegadores se descarga una copia con «Guardar».</li>
+          </ul>
+          <h3>Piano roll</h3>
+          <ul>
+            <li><b>Lápiz</b>: clic en el vacío crea una nota; arrastra su borde derecho para alargarla.</li>
+            <li><b>Mover</b>: arrastra una nota (o una selección).</li>
+            <li><b>Borrar</b>: clic derecho sobre la nota, herramienta borrador, o tecla Supr.</li>
+            <li><b>Velocidad</b>: arrastra las barras del carril inferior.</li>
+            <li><b>Zoom</b>: Ctrl + rueda (tiempo), Alt + rueda (alturas). Rueda: desplazamiento.</li>
+            <li><b>Regla</b>: clic para mover el cabezal de reproducción.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Atajos</h3>
+          <table class="keys">
+            <tr><td>Espacio</td><td>Reproducir / pausa</td></tr>
+            <tr><td>Ctrl+S</td><td>Guardar (mismo archivo / GitHub)</td></tr>
+            <tr><td>Ctrl+Z / Ctrl+Y</td><td>Deshacer / rehacer</td></tr>
+            <tr><td>Ctrl+A</td><td>Seleccionar todo</td></tr>
+            <tr><td>Ctrl+C / X / V</td><td>Copiar / cortar / pegar</td></tr>
+            <tr><td>Ctrl+D</td><td>Duplicar selección</td></tr>
+            <tr><td>Supr</td><td>Borrar selección</td></tr>
+            <tr><td>Flechas</td><td>Mover notas (Shift+↑↓ = octava)</td></tr>
+            <tr><td>1 / 2 / 3</td><td>Lápiz / selección / borrador</td></tr>
+            <tr><td>Esc</td><td>Quitar selección</td></tr>
+          </table>
+          <h3>Limitaciones</h3>
+          <ul>
+            <li>Formato 0 y 1 de Standard MIDI File (sin SMPTE).</li>
+            <li>La rejilla asume compás de 4/4.</li>
+            <li>Los controles (CC), el tempo intermedio y otros eventos se conservan al guardar, aunque aún no se editan aquí.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Modal: confirmación ===== -->
+  <div class="modal" id="modalConfirm">
+    <div class="modal-card small">
+      <h2 id="confirmText">¿Continuar?</h2>
+      <div class="modal-actions center">
+        <button id="confirmCancel" class="big ghost">Cancelar</button>
+        <button id="confirmOk" class="big danger">Continuar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="dropOverlay" class="drop">
+    <div class="drop-card">Suelta tu archivo .mid para abrirlo</div>
+  </div>
+  <div id="toasts" class="toasts"></div>
+  <input id="fileInput" type="file" accept=".mid,.midi,audio/midi" style="display:none">
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
